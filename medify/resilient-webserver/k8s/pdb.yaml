@@ -1,0 +1,12 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: resilient-webserver-pdb
+  labels:
+    app: resilient-webserver
+    app.kubernetes.io/name: resilient-webserver
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: resilient-webserver

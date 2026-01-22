@@ -1,0 +1,20 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: resilient-webserver-monitor
+  labels:
+    app: resilient-webserver
+    app.kubernetes.io/name: resilient-webserver
+    release: prometheus  # Match your Prometheus Operator release label
+spec:
+  selector:
+    matchLabels:
+      app: resilient-webserver
+  namespaceSelector:
+    matchNames:
+      - default  # Update to your namespace
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 30s
+      scrapeTimeout: 10s

@@ -1,0 +1,29 @@
+# Exclude everything by default
+**
+
+# Include only what we need
+!src/
+!src/**
+
+# Exclude Python cache
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/*.pyd
+**/.pytest_cache
+
+# Exclude dev files
+*.md
+*.txt
+!src/requirements.txt
+.git
+.gitignore
+.dockerignore
+Dockerfile*
+docker-compose*
+k8s/
+helm/
+.env*
+*.log
+.vscode/
+.idea/
